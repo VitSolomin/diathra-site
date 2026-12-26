@@ -58,7 +58,7 @@ window.BAND = {
     imageAlt: "",
     buttons: [
       { label: "слушать DIATHRA:", url: "#music" },
-      { label: "наши соцсети", url: "#social" },
+      { label: "наши соцсети", url: "#contact" },
     ],
   },
 
