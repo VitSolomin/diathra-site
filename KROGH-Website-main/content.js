@@ -23,7 +23,7 @@ window.BAND = {
   // Used by Google and by link previews on Facebook, Messenger, Slack etc.
   description: "Atmospheric Gothic Doom Metal",
   // Your website's address once it's online (no slash at the end). Needed for link-preview images.
-  siteUrl: "https://www.diathra.com",
+  siteUrl: "https://diathra.onrender.com",
   // Image shown when someone shares your link. 1200x630 works best.
   shareImage: "images/hero.png",
 
