@@ -1,5 +1,3 @@
-/* Ссылки на страницы релизов.
-   Название слева должно точно совпадать с названием на сайте. */
 window.CUSTOM_RELEASE_PAGES = {
   "Our Death Scenario": "pages/our-death-scenario.html",
   "Fascinating Impulses": "pages/fascinating-impulses.html",
@@ -8,7 +6,6 @@ window.CUSTOM_RELEASE_PAGES = {
   "Tear of Beauty": "pages/tear-of-beauty.html"
 };
 
-/* Соответствие файлов обложек и страниц релизов. */
 window.CUSTOM_COVER_PAGES = {
   "ods.jpeg": "pages/our-death-scenario.html",
   "fim.jpeg": "pages/fascinating-impulses.html",
@@ -37,7 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
 
-    // 2. Кликабельные обложки по имени файла
+    // 2. Кликабельные обложки
     document.querySelectorAll("img").forEach(function (img) {
       var src = img.getAttribute("src") || "";
       Object.keys(coverMap).forEach(function (file) {
@@ -50,16 +47,20 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       });
     });
+
+    // 3. Плавная прокрутка для кнопок
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var targetId = this.getAttribute('href').substring(1);
+        var target = document.getElementById(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
   }, 300);
-// Плавная прокрутка для кнопок hero
-document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-  link.addEventListener('click', function (e) {
-    var targetId = this.getAttribute('href').substring(1);
-    var target = document.getElementById(targetId);
-    if (target) {
-      e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
+});
   });
 });
 });
