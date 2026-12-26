@@ -51,4 +51,15 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
   }, 300);
+// Плавная прокрутка для кнопок hero
+document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+  link.addEventListener('click', function (e) {
+    var targetId = this.getAttribute('href').substring(1);
+    var target = document.getElementById(targetId);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
 });
